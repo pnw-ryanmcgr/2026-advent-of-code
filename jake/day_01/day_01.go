@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"log"
 	"os"
+	"slices"
 	"strconv"
 	"strings"
 )
@@ -77,24 +78,14 @@ func part1(counts map[int]int) int {
 	topThreeNums := []int{0, 0, 0}
 	topThreeCounts := []int{0, 0, 0}
 	for key, val := range counts {
-		if val > topThreeCounts[2] {
-			if val > topThreeCounts[1] {
-				if val > topThreeCounts[0] {
-					topThreeNums[2] = topThreeNums[1]
-					topThreeNums[1] = topThreeNums[0]
-					topThreeNums[0] = key
-					topThreeCounts[2] = topThreeCounts[1]
-					topThreeCounts[1] = topThreeCounts[0]
-					topThreeCounts[0] = val
-				} else {
-					topThreeNums[2] = topThreeNums[1]
-					topThreeNums[1] = key
-					topThreeCounts[2] = topThreeCounts[1]
-					topThreeCounts[1] = val
-				}
-			} else {
-				topThreeNums[2] = key
-				topThreeCounts[2] = val
+		for index, _ := range slices.Backward(topThreeCounts) {
+			if val > topThreeCounts[index] {
+				tmpKey := topThreeNums[index]
+				tmpVal := topThreeCounts[index]
+				topThreeNums[index] = key
+				topThreeCounts[index] = val
+				key = tmpKey
+				val = tmpVal
 			}
 		}
 	}
@@ -105,31 +96,21 @@ func part1(counts map[int]int) int {
 
 // find the top 3 LEAST common numbers, multiply them together
 func part2(counts map[int]int) int {
-	botThreeNums := []int{100000, 100000, 100000}
-	botThreeCounts := []int{100000, 100000, 100000}
+	topThreeNums := []int{100000, 100000, 100000}
+	topThreeCounts := []int{100000, 100000, 100000}
 	for key, val := range counts {
-		if val < botThreeCounts[2] {
-			if val < botThreeCounts[1] {
-				if val < botThreeCounts[0] {
-					botThreeNums[2] = botThreeNums[1]
-					botThreeNums[1] = botThreeNums[0]
-					botThreeNums[0] = key
-					botThreeCounts[2] = botThreeCounts[1]
-					botThreeCounts[1] = botThreeCounts[0]
-					botThreeCounts[0] = val
-				} else {
-					botThreeNums[2] = botThreeNums[1]
-					botThreeNums[1] = key
-					botThreeCounts[2] = botThreeCounts[1]
-					botThreeCounts[1] = val
-				}
-			} else {
-				botThreeNums[2] = key
-				botThreeCounts[2] = val
+		for index, _ := range slices.Backward(topThreeCounts) {
+			if val < topThreeCounts[index] {
+				tmpKey := topThreeNums[index]
+				tmpVal := topThreeCounts[index]
+				topThreeNums[index] = key
+				topThreeCounts[index] = val
+				key = tmpKey
+				val = tmpVal
 			}
 		}
 	}
 
 	// multiply together the bottom 3, return the value
-	return botThreeNums[0] * botThreeNums[1] * botThreeNums[2]
+	return topThreeNums[0] * topThreeNums[1] * topThreeNums[2]
 }
