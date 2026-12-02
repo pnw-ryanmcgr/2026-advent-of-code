@@ -10,6 +10,7 @@ import (
 
 // make a hard association between a
 // specific rune and a specific index
+var runes = []rune{'r', 'o', 'y', 'g', 'b', 'v'}
 var indicies = map[rune]int{
 	'r': 0,
 	'o': 1,
@@ -17,14 +18,6 @@ var indicies = map[rune]int{
 	'g': 3,
 	'b': 4,
 	'v': 5,
-}
-var runes = map[int]rune{
-	0: 'r',
-	1: 'o',
-	2: 'y',
-	3: 'g',
-	4: 'b',
-	5: 'v',
 }
 
 // MAIN
