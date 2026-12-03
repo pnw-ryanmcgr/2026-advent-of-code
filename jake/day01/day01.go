@@ -9,7 +9,7 @@ import (
 	"strings"
 )
 
-// MAIN
+// ================= MAIN =================
 func main() {
 	// Slurp up the input file
 	inputFileContents, err := os.ReadFile("input")
@@ -24,7 +24,7 @@ func main() {
 		os.Exit(1)
 	}
 
-	// count occurrences
+	// count occurrences of each number in the input
 	counts := getCounts(input)
 
 	// get the answer for part 1
@@ -36,7 +36,10 @@ func main() {
 	fmt.Printf("Part 2 answer: %d\n", part2Answer)
 }
 
+// ================= HELPER FUNCTIONS =================
+
 // procesInput takes the entire bytestring from the file
+// and transforms it into a datastructure suitable for processing
 func processInput(fileInput []byte) ([]int, error) {
 	normalizedInput := []int{}
 
@@ -73,7 +76,7 @@ func getCounts(input []int) map[int]int {
 	return counts
 }
 
-// find the top 3 most common numbers, multiply them together
+// ================= PART 1 =================
 func part1(counts map[int]int) int {
 	topThreeNums := []int{0, 0, 0}
 	topThreeCounts := []int{0, 0, 0}
@@ -94,17 +97,17 @@ func part1(counts map[int]int) int {
 	return topThreeNums[0] * topThreeNums[1] * topThreeNums[2]
 }
 
-// find the top 3 LEAST common numbers, multiply them together
+// ================= PART 2 =================
 func part2(counts map[int]int) int {
-	topThreeNums := []int{100000, 100000, 100000}
-	topThreeCounts := []int{100000, 100000, 100000}
+	botThreeNums := []int{100000, 100000, 100000}
+	botThreeCounts := []int{100000, 100000, 100000}
 	for key, val := range counts {
-		for index, _ := range slices.Backward(topThreeCounts) {
-			if val < topThreeCounts[index] {
-				tmpKey := topThreeNums[index]
-				tmpVal := topThreeCounts[index]
-				topThreeNums[index] = key
-				topThreeCounts[index] = val
+		for index, _ := range slices.Backward(botThreeCounts) {
+			if val < botThreeCounts[index] {
+				tmpKey := botThreeNums[index]
+				tmpVal := botThreeCounts[index]
+				botThreeNums[index] = key
+				botThreeCounts[index] = val
 				key = tmpKey
 				val = tmpVal
 			}
@@ -112,5 +115,5 @@ func part2(counts map[int]int) int {
 	}
 
 	// multiply together the bottom 3, return the value
-	return topThreeNums[0] * topThreeNums[1] * topThreeNums[2]
+	return botThreeNums[0] * botThreeNums[1] * botThreeNums[2]
 }
