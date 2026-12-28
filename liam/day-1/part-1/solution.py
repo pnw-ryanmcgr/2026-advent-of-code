@@ -13,7 +13,13 @@ with open("input", "r", encoding="utf-8") as f:
 sorted_vals = dict(sorted(vals.items(), key=lambda item: item[1], reverse = True))
 sorted_keys = list(sorted_vals.keys())
 
+# Part 1
 print(int(sorted_keys[0])*int(sorted_keys[1])*int(sorted_keys[2]))
+
+reversed = sorted_keys[-3:]
+
+# Part 2
+print(int(reversed[0])*int(reversed[1])*int(reversed[2]))
 
 
 
